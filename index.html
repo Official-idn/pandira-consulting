@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pandira Consulting — Your Trusted F&B Business Architect</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0d9488;
+    --teal-light: #14b8a6;
+    --teal-dim: #0f766e;
+    --teal-glow: rgba(13,148,136,0.18);
+    --black: #080c0c;
+    --dark: #0f1a1a;
+    --dark2: #152121;
+    --slate: #1e2e2e;
+    --gray: #2a3d3d;
+    --gray-mid: #4a6060;
+    --gray-light: #7a9a9a;
+    --silver: #b0c8c8;
+    --navy: #0a2040;
+    --navy2: #0d2a55;
+    --white: #f0fafa;
+    --white-dim: #c8e0e0;
+    --gold: #f0c040;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 6%;
+    background: rgba(8,12,12,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(13,148,136,0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: 0.04em;
+  }
+  .nav-logo span { color: var(--teal-light); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--silver);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal-light); }
+  .nav-cta {
+    background: var(--teal);
+    color: var(--white);
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--teal-light); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 6% 80px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 70% at 60% 40%, rgba(13,148,136,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 10% 80%, rgba(10,32,64,0.5) 0%, transparent 55%),
+      linear-gradient(160deg, #0a1a1a 0%, #080c0c 60%, #091a2e 100%);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(13,148,136,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(13,148,136,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 680px; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(13,148,136,0.12);
+    border: 1px solid rgba(13,148,136,0.3);
+    color: var(--teal-light);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.6rem; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 20px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--teal-light);
+    display: block;
+  }
+  .hero-tagline {
+    font-size: 1.1rem;
+    color: var(--silver);
+    font-weight: 300;
+    margin-bottom: 14px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-quote {
+    font-style: italic;
+    color: var(--gray-light);
+    font-size: 0.92rem;
+    border-left: 2px solid var(--teal);
+    padding-left: 16px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .btn-primary {
+    background: var(--teal);
+    color: #fff;
+    padding: 14px 32px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    border: 2px solid var(--teal);
+  }
+  .btn-primary:hover { background: var(--teal-light); border-color: var(--teal-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(13,148,136,0.35); }
+  .btn-outline {
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.2);
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--teal); color: var(--teal-light); transform: translateY(-2px); }
+
+  .hero-stats {
+    position: absolute;
+    right: 6%;
+    bottom: 15%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    z-index: 1;
+    animation: fadeUp 0.6s 0.5s ease both;
+  }
+  .stat-item {
+    text-align: right;
+    border-right: 2px solid var(--teal);
+    padding-right: 16px;
+  }
+  .stat-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--teal-light);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.72rem; color: var(--gray-light); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* ── LOCATION STRIP ── */
+  .location-strip {
+    background: var(--navy);
+    border-top: 1px solid rgba(13,148,136,0.2);
+    border-bottom: 1px solid rgba(13,148,136,0.2);
+    padding: 14px 6%;
+    display: flex;
+    gap: 36px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .location-strip span {
+    font-size: 0.82rem;
+    color: var(--silver);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .location-strip span strong { color: var(--teal-light); }
+
+  /* ── SECTIONS ── */
+  section { position: relative; }
+  .section-inner { max-width: 1200px; margin: 0 auto; padding: 90px 6%; }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  h2 span { color: var(--teal-light); }
+  .section-desc {
+    color: var(--silver);
+    font-size: 1rem;
+    max-width: 580px;
+    margin-bottom: 52px;
+    font-weight: 300;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--dark); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .about-text p {
+    color: var(--silver);
+    font-weight: 300;
+    font-size: 0.97rem;
+    margin-bottom: 18px;
+    line-height: 1.75;
+  }
+  .about-text p strong { color: var(--teal-light); font-weight: 600; }
+  .about-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .pillar {
+    background: var(--slate);
+    border: 1px solid rgba(13,148,136,0.15);
+    border-radius: 6px;
+    padding: 20px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .pillar:hover { border-color: var(--teal); transform: translateY(-3px); }
+  .pillar-icon { font-size: 1.6rem; margin-bottom: 10px; }
+  .pillar-title { font-weight: 600; font-size: 0.88rem; color: var(--white); margin-bottom: 4px; }
+  .pillar-desc { font-size: 0.78rem; color: var(--gray-light); line-height: 1.5; }
+
+  /* ── TEAM ── */
+  #team { background: var(--black); }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .team-card {
+    background: var(--dark2);
+    border: 1px solid rgba(13,148,136,0.12);
+    border-radius: 8px;
+    padding: 28px 22px;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .team-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--navy2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .team-card:hover { border-color: var(--teal-dim); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.4); }
+  .team-card:hover::before { transform: scaleX(1); }
+  .team-avatar {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal-dim), var(--navy2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 16px;
+    border: 2px solid rgba(13,148,136,0.3);
+  }
+  .team-name { font-weight: 700; font-size: 1rem; color: var(--white); margin-bottom: 4px; }
+  .team-role { font-size: 0.78rem; color: var(--teal-light); font-weight: 500; margin-bottom: 12px; letter-spacing: 0.02em; }
+  .team-desc { font-size: 0.82rem; color: var(--gray-light); line-height: 1.6; }
+
+  /* ── SERVICES ── */
+  #layanan { background: var(--dark); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .service-card {
+    background: var(--slate);
+    border: 1px solid rgba(13,148,136,0.1);
+    border-radius: 8px;
+    padding: 28px;
+    transition: all 0.25s;
+    position: relative;
+  }
+  .service-card:hover { border-color: var(--teal); transform: translateY(-3px); box-shadow: 0 8px 28px rgba(13,148,136,0.12); }
+  .service-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--teal);
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+  }
+  .service-icon { font-size: 1.8rem; margin-bottom: 10px; }
+  .service-name { font-weight: 700; font-size: 1rem; color: var(--white); margin-bottom: 12px; }
+  .service-items { list-style: none; margin-bottom: 18px; }
+  .service-items li {
+    font-size: 0.8rem;
+    color: var(--gray-light);
+    padding: 3px 0;
+    padding-left: 14px;
+    position: relative;
+  }
+  .service-items li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--teal-dim);
+    font-size: 0.75rem;
+  }
+  .service-price {
+    background: rgba(13,148,136,0.1);
+    border: 1px solid rgba(13,148,136,0.2);
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    color: var(--teal-light);
+    font-weight: 600;
+  }
+
+  /* ── PRICE MATRIX ── */
+  #harga { background: var(--black); }
+  .matrix-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 820px;
+  }
+  thead th {
+    background: var(--navy);
+    color: var(--silver);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 2px solid var(--teal-dim);
+  }
+  thead th:first-child { border-radius: 6px 0 0 0; }
+  thead th:last-child { border-radius: 0 6px 0 0; }
+  tbody tr:nth-child(even) { background: rgba(21,33,33,0.5); }
+  tbody tr:hover { background: rgba(13,148,136,0.07); }
+  tbody td {
+    padding: 13px 16px;
+    font-size: 0.83rem;
+    color: var(--silver);
+    border-bottom: 1px solid rgba(13,148,136,0.08);
+    vertical-align: top;
+  }
+  tbody td:first-child { color: var(--teal); font-family: 'Space Mono', monospace; font-size: 0.75rem; }
+  tbody td:nth-child(2) { color: var(--white); font-weight: 600; }
+  .price-cell { color: var(--teal-light) !important; font-weight: 600 !important; font-size: 0.82rem !important; }
+  .table-note { font-size: 0.78rem; color: var(--gray-light); margin-top: 16px; font-style: italic; }
+
+  /* ── PACKAGES ── */
+  #paket { background: var(--dark); }
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .pkg-card {
+    background: var(--dark2);
+    border: 1px solid rgba(13,148,136,0.12);
+    border-radius: 10px;
+    padding: 30px 24px;
+    transition: all 0.25s;
+    display: flex;
+    flex-direction: column;
+  }
+  .pkg-card.featured {
+    background: linear-gradient(145deg, var(--teal-dim) 0%, var(--navy2) 100%);
+    border-color: var(--teal);
+    transform: scale(1.03);
+    box-shadow: 0 16px 48px rgba(13,148,136,0.25);
+  }
+  .pkg-card:not(.featured):hover { border-color: var(--teal); transform: translateY(-4px); }
+  .pkg-medal { font-size: 1.6rem; margin-bottom: 12px; }
+  .pkg-price {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--teal-light);
+    margin-bottom: 6px;
+  }
+  .pkg-card.featured .pkg-price { color: #fff; }
+  .pkg-name { font-weight: 700; font-size: 0.95rem; color: var(--white); margin-bottom: 6px; }
+  .pkg-desc { font-size: 0.8rem; color: var(--gray-light); margin-bottom: 18px; font-style: italic; }
+  .pkg-card.featured .pkg-desc { color: rgba(255,255,255,0.7); }
+  .pkg-features { list-style: none; flex: 1; }
+  .pkg-features li {
+    font-size: 0.82rem;
+    color: var(--silver);
+    padding: 5px 0;
+    padding-left: 18px;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .pkg-features li:last-child { border-bottom: none; }
+  .pkg-features li::before { content: '✓'; position: absolute; left: 0; color: var(--teal-light); font-weight: 700; }
+  .pkg-card.featured .pkg-features li { color: rgba(255,255,255,0.85); }
+  .pkg-cta {
+    margin-top: 24px;
+    display: block;
+    text-align: center;
+    padding: 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-decoration: none;
+    background: rgba(13,148,136,0.15);
+    border: 1px solid rgba(13,148,136,0.3);
+    color: var(--teal-light);
+    transition: all 0.2s;
+  }
+  .pkg-cta:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .pkg-card.featured .pkg-cta { background: #fff; color: var(--teal-dim); border-color: #fff; }
+  .pkg-card.featured .pkg-cta:hover { background: var(--teal-light); color: #fff; border-color: var(--teal-light); }
+
+  /* ── PORTFOLIO ── */
+  #portfolio { background: var(--black); }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .portfolio-card {
+    background: var(--dark2);
+    border: 1px solid rgba(13,148,136,0.1);
+    border-radius: 8px;
+    padding: 26px;
+    transition: all 0.25s;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .portfolio-card:hover { border-color: var(--teal); transform: translateY(-3px); }
+  .portfolio-emoji { font-size: 2rem; flex-shrink: 0; }
+  .portfolio-name { font-weight: 700; font-size: 0.95rem; color: var(--white); margin-bottom: 4px; }
+  .portfolio-service { font-size: 0.75rem; color: var(--teal); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px; }
+  .portfolio-desc { font-size: 0.82rem; color: var(--gray-light); line-height: 1.6; }
+  .portfolio-more {
+    text-align: center;
+    padding: 40px;
+    color: var(--gray-light);
+    font-style: italic;
+    border: 1px dashed rgba(13,148,136,0.2);
+    border-radius: 8px;
+    grid-column: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── CTA SECTION ── */
+  #cta {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--dark2) 40%, rgba(13,148,136,0.15) 100%);
+    border-top: 1px solid rgba(13,148,136,0.2);
+  }
+  .cta-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 100px 6%;
+    text-align: center;
+  }
+  .cta-inner h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 16px; }
+  .cta-inner .section-desc { margin: 0 auto 40px; text-align: center; }
+  .cta-cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .cta-card {
+    background: rgba(13,148,136,0.1);
+    border: 1px solid rgba(13,148,136,0.25);
+    border-radius: 8px;
+    padding: 16px 24px;
+    font-size: 0.88rem;
+    color: var(--silver);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cta-card strong { color: var(--teal-light); display: block; font-size: 1rem; }
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .btn-wa {
+    background: #25d366;
+    color: #fff;
+    padding: 16px 36px;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+  }
+  .btn-wa:hover { background: #1ebe5b; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,0.4); }
+  .cta-note { font-size: 0.82rem; color: var(--gray-mid); }
+  .cta-note strong { color: var(--teal-light); }
+
+  /* ── CONTACT ── */
+  #kontak { background: var(--dark); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .contact-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(13,148,136,0.1);
+  }
+  .contact-item:last-child { border-bottom: none; }
+  .contact-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+  .contact-label { font-size: 0.72rem; color: var(--teal); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+  .contact-value { font-size: 0.97rem; color: var(--white); font-weight: 500; }
+  .contact-value a { color: var(--teal-light); text-decoration: none; }
+  .contact-value a:hover { color: var(--teal-light); text-decoration: underline; }
+
+  .free-consult-box {
+    background: linear-gradient(135deg, var(--navy), var(--dark2));
+    border: 1px solid rgba(13,148,136,0.3);
+    border-radius: 10px;
+    padding: 40px;
+  }
+  .free-consult-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+  }
+  .free-consult-box h3 span { color: var(--teal-light); }
+  .free-consult-box p { color: var(--silver); font-size: 0.9rem; margin-bottom: 24px; line-height: 1.7; }
+  .free-consult-box .btn-primary { width: 100%; justify-content: center; font-size: 1rem; padding: 16px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(13,148,136,0.15);
+    padding: 32px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--teal-light); }
+  .footer-copy { font-size: 0.78rem; color: var(--gray-mid); }
+  .footer-tagline { font-size: 0.8rem; color: var(--gray-light); font-style: italic; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── SCROLL TOP ── */
+  #scrolltop {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 44px;
+    height: 44px;
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 99;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #scrolltop.visible { opacity: 1; pointer-events: auto; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .team-grid { grid-template-columns: 1fr 1fr; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .packages-grid { grid-template-columns: 1fr 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .hero-stats { display: none; }
+    .pkg-card.featured { transform: none; }
+    .portfolio-more { grid-column: 1; }
+  }
+  @media (max-width: 600px) {
+    .team-grid, .services-grid, .packages-grid, .portfolio-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .portfolio-more { grid-column: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">PANDIRA<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#layanan">Layanan</a></li>
+    <li><a href="#harga">Harga</a></li>
+    <li><a href="#paket">Paket</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+  <a href="https://wa.me/6283867649001?text=Halo%20Pandira%20Consulting%2C%20saya%20ingin%20konsultasi%20awal" class="nav-cta" target="_blank">Konsultasi Gratis →</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Est. 2024 · Kota Malang, Jawa Timur</div>
+    <h1>Your Trusted F&amp;B<br><em>Business Architect</em></h1>
+    <p class="hero-tagline">Konsultan Profesional untuk Industri Food &amp; Beverage &amp; Hospitality</p>
+    <p class="hero-quote">"Membangun, Mengelola, dan Mengembangkan Bisnis F&amp;B Anda<br>dari Hulu ke Hilir dengan Standar Profesional"</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/6283867649001?text=Halo%20Pandira%20Consulting%2C%20saya%20ingin%20konsultasi%20awal" class="btn-primary" target="_blank">🎯 Konsultasi GRATIS Sekarang</a>
+      <a href="#layanan" class="btn-outline">Lihat Layanan</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-number">15+</div>
+      <div class="stat-label">Tahun Pengalaman</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">11</div>
+      <div class="stat-label">Jenis Layanan</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">5+</div>
+      <div class="stat-label">Brand Mitra</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION STRIP -->
+<div class="location-strip">
+  <span>📍 <strong>Jl. Candi Trowulan, Kota Malang, Jawa Timur</strong></span>
+  <span>📞 <strong>0838-6764-9001</strong></span>
+  <span>📞 <strong>+62 821-3239-3165</strong></span>
+  <span>🌐 <strong>We Don't Just Consult — We Build &amp; Execute.</strong></span>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="section-label">01 · Tentang Kami</div>
+        <h2>Tentang <span>Pandira Consulting</span></h2>
+        <p>Berdiri di <strong>Kota Malang pada tahun 2024</strong>, Pandira Consulting adalah perusahaan konsultan profesional yang berdedikasi khusus pada industri <strong>Food &amp; Beverage (F&amp;B) dan Hospitality</strong>.</p>
+        <p>Kami hadir untuk menjadi jawaban atas tantangan yang sering dihadapi oleh para pengusaha F&amp;B, mulai dari <strong>skala UMKM, startup kuliner, hingga jaringan franchise</strong>.</p>
+        <p>Meskipun berdiri di tahun 2024, Pandira Consulting didirikan oleh tim ahli yang memiliki kombinasi <strong>pengalaman praktis lebih dari 15 tahun</strong> di industri kuliner — mencakup Agro Industri, F&amp;B, Finance, Business Development, Digital Marketing, hingga Konsultan Bisnis Eksekutif.</p>
+        <p>Kami merancang formula bisnis yang tidak hanya sekadar aesthetic atau viral sesaat, tetapi juga <strong>profitable, terukur secara finansial, dan sustainable</strong>.</p>
+      </div>
+      <div class="about-pillars reveal">
+        <div class="pillar">
+          <div class="pillar-icon">💰</div>
+          <div class="pillar-title">Keuangan</div>
+          <div class="pillar-desc">Financial modeling, pricing strategy, ROI projection yang terukur dan feasible</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">⚙️</div>
+          <div class="pillar-title">Operasional</div>
+          <div class="pillar-desc">SOP, workflow efisiensi, quality control, dan standar pelayanan terbaik</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">👥</div>
+          <div class="pillar-title">SDM</div>
+          <div class="pillar-desc">Rekrutmen, training, KPI, budaya kerja yang produktif dan loyal</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">📱</div>
+          <div class="pillar-title">Pemasaran</div>
+          <div class="pillar-desc">Digital marketing, konten, ads, KOL management, dan brand visibility</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-inner">
+    <div class="section-label reveal">02 · Tim Kami</div>
+    <h2 class="reveal">The <span>Experts</span></h2>
+    <p class="section-desc reveal">Kekuatan utama Pandira Consulting terletak pada kolaborasi para spesialis di bidangnya masing-masing — membedah bisnis Anda dari 4 pilar utama.</p>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-avatar">D</div>
+        <div class="team-name">DANU</div>
+        <div class="team-role">Business Architect, Finance &amp; Strategy</div>
+        <div class="team-desc">Arsitek bisnis Anda. Memastikan model bisnis feasible secara finansial, pricing yang tepat, proyeksi ROI yang jelas, dan fondasi kebal risiko pasar.</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-avatar">M</div>
+        <div class="team-name">MIFTA</div>
+        <div class="team-role">Operational &amp; Product Specialist</div>
+        <div class="team-desc">Pakar garis depan operasional F&amp;B. Menjaga rasa, kualitas, standar produk, alur kerja, efisiensi dapur, dan pengalaman pelanggan terbaik.</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-avatar">Y</div>
+        <div class="team-name">YOGA</div>
+        <div class="team-role">Human Capital Development</div>
+        <div class="team-desc">Mengelola struktur organisasi, rekrutmen, program pelatihan, KPI, hingga menciptakan budaya kerja yang membuat karyawan loyal dan produktif.</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-avatar">F</div>
+        <div class="team-name">FIRDI</div>
+        <div class="team-role">Digital Marketing, Strategy &amp; Production</div>
+        <div class="team-desc">Memastikan brand Anda dikenal target pasar tepat melalui strategi digital, produksi konten visual, manajemen Ads (Meta/TikTok/Google), dan KOL/Influencer.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="layanan">
+  <div class="section-inner">
+    <div class="section-label reveal">03 · Katalog Layanan</div>
+    <h2 class="reveal">Layanan <span>A-La-Carte</span></h2>
+    <p class="section-desc reveal">Pilih layanan secara satuan sesuai dengan kebutuhan dan titik kritis bisnis Anda saat ini. Promo khusus UMKM tersedia.</p>
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="service-number">01</div>
+        <div class="service-icon">🎨</div>
+        <div class="service-name">Branding &amp; Identity</div>
+        <ul class="service-items">
+          <li>Brand Strategy &amp; Positioning</li>
+          <li>Logo &amp; Visual Identity Development</li>
+          <li>Brand Guideline / Brand Book</li>
+          <li>Rebranding &amp; Brand Storytelling</li>
+          <li>Brand Audit &amp; Competitor Analysis</li>
+          <li>Naming &amp; Tagline Creation</li>
+        </ul>
+        <div class="service-price">💰 Rp 1,5 Jt – Rp 3,5 Jt / project</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-number">02</div>
+        <div class="service-icon">⚙️</div>
+        <div class="service-name">Operations &amp; Systemization</div>
+        <ul class="service-items">
+          <li>Pembuatan SOP (Standard Operating Procedure)</li>
+          <li>Audit Efisiensi Operasional &amp; Desain Workflow</li>
+          <li>Sistem Manajemen Inventaris &amp; QC</li>
+          <li>Franchise Operation Manual</li>
+          <li>Setup KPI Dashboard &amp; Konsultasi</li>
+        </ul>
+        <div class="service-price">💰 Rp 2 Jt – Rp 5 Jt / project</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-number">03</div>
+        <div class="service-icon">📊</div>
+        <div class="service-name">Finance &amp; Profitability</div>
+        <ul class="service-items">
+          <li>Financial Planning &amp; Budgeting</li>
+          <li>Proyeksi &amp; Model Keuangan</li>
+          <li>Cost Control &amp; Profitability Analysis (HPP)</li>
+          <li>Strategi Pricing &amp; Cash Flow Management</li>
+          <li>Proposal Pendanaan / Investor, Pajak, BEP</li>
+        </ul>
+        <div class="service-price">💰 Rp 2,5 Jt – Rp 6 Jt / project</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-number">04</div>
+        <div class="service-icon">👥</div>
+        <div class="service-name">SDM (Human Resources)</div>
+        <ul class="service-items">
+          <li>Desain Struktur Organisasi &amp; Job Description</li>
+          <li>Rekrutmen &amp; Talent Acquisition</li>
+          <li>Program Pelatihan (Training &amp; Development)</li>
+          <li>Sistem KPI &amp; Struktur Gaji</li>
+          <li>Employee Handbook &amp; Setup Payroll System</li>
+        </ul>
+        <div class="service-price">💰 Rp 1,5 Jt – Rp 4 Jt / project</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-number">05</div>
+        <div class="service-icon">📱</div>
+        <div class="service-name">Digital Marketing &amp; Creative</div>
+        <ul class="service-items">
+          <li>Digital Marketing Strategy &amp; Content Calendar</li>
+          <li>Content Production (Foto, Video, Copywriting)</li>
+          <li>Social Media Management (IG, TikTok)</li>
+          <li>Digital Ads (Meta, Google, TikTok Ads)</li>
+          <li>SEO, GMB, KOL/Influencer, Website &amp; Landing Page</li>
+        </ul>
+        <div class="service-price">💰 Rp 1,5 Jt – Rp 3,5 Jt / bulan (retainer)</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-number">06</div>
+        <div class="service-icon">🏭</div>
+        <div class="service-name">PPIC — Production Planning &amp; Inventory</div>
+        <ul class="service-items">
+          <li>Perencanaan &amp; Penjadwalan Produksi</li>
+          <li>Kontrol Inventaris &amp; Optimasi Stok</li>
+          <li>Material Requirement Planning (MRP)</li>
+          <li>Layout Gudang &amp; Quality Assurance</li>
+          <li>Demand Forecasting &amp; Lean Manufacturing</li>
+        </ul>
+        <div class="service-price">💰 Rp 2 Jt – Rp 4,5 Jt / project</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-number">07</div>
+        <div class="service-icon">🍽️</div>
+        <div class="service-name">Product &amp; Menu Development</div>
+        <ul class="service-items">
+          <li>Menu Engineering &amp; Analisis Profitabilitas</li>
+          <li>Kreasi &amp; Standardisasi Resep (HPP Costing)</li>
+          <li>Uji Sensorik (Sensory Testing) &amp; Consumer Trial</li>
+          <li>Desain Kemasan &amp; Labeling</li>
+          <li>Asistensi Sertifikasi Halal &amp; BPOM</li>
+        </ul>
+        <div class="service-price">💰 Rp 2,5 Jt – Rp 6 Jt / project</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-number">08</div>
+        <div class="service-icon">📑</div>
+        <div class="service-name">Feasibility Study &amp; Business Plan</div>
+        <ul class="service-items">
+          <li>Full Feasibility Study (Pasar, Teknis, Finansial)</li>
+          <li>Business Plan Komprehensif &amp; Analisis Lokasi</li>
+          <li>Analisis Kompetitor &amp; Proyeksi ROI</li>
+          <li>Analisis Risiko (Risk Mitigation)</li>
+          <li>Perencanaan Ekspansi</li>
+        </ul>
+        <div class="service-price">💰 Rp 3,5 Jt – Rp 8 Jt / dokumen</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-number">09</div>
+        <div class="service-icon">🏢</div>
+        <div class="service-name">Company Profile &amp; Presentation</div>
+        <ul class="service-items">
+          <li>Desain Company Profile (PDF / Cetak)</li>
+          <li>Video Profil Perusahaan</li>
+          <li>Pitch Deck Investor &amp; Corporate Story</li>
+          <li>Brosur, Marketing Collateral &amp; Annual Report</li>
+        </ul>
+        <div class="service-price">💰 Rp 1 Jt – Rp 3 Jt / project</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-number">10</div>
+        <div class="service-icon">🏗️</div>
+        <div class="service-name">Design &amp; Construction F&amp;B</div>
+        <ul class="service-items">
+          <li>Interior Design &amp; 3D Visualization</li>
+          <li>Desain Fasad Luar &amp; Kitchen Layout</li>
+          <li>BOQ / RAB, Shop Drawing (Gambar Kerja)</li>
+          <li>Supervisi Konstruksi &amp; Manajemen Renovasi</li>
+          <li>Pengadaan Furniture &amp; Konsultasi Izin</li>
+        </ul>
+        <div class="service-price">💰 Rp 50.000 – Rp 150.000 / m²</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-number">11</div>
+        <div class="service-icon">🛒</div>
+        <div class="service-name">FnB Procurement</div>
+        <ul class="service-items">
+          <li>Sourcing Supplier &amp; Database Vendor Horeka</li>
+          <li>Strategi Negosiasi &amp; Pengadaan (Cost Optimization)</li>
+          <li>Vendor Management &amp; Kontrol Kualitas</li>
+          <li>Manajemen Kontrak &amp; Perencanaan Pengadaan</li>
+        </ul>
+        <div class="service-price">💰 Rp 1,5 Jt – Rp 3 Jt / project</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRICE MATRIX -->
+<section id="harga">
+  <div class="section-inner">
+    <div class="section-label reveal">04 · Matriks Harga</div>
+    <h2 class="reveal">Harga <span>Berdasarkan Skala Bisnis</span></h2>
+    <p class="section-desc reveal">Estimasi harga disesuaikan berdasarkan skala modal bisnis Anda. Semua harga bersifat estimasi benchmark dan dapat disesuaikan sesuai kompleksitas kebutuhan.</p>
+    <div class="matrix-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Layanan</th>
+            <th>Cakupan Pekerjaan</th>
+            <th>Modal ≤150 Jt</th>
+            <th>Modal ≤500 Jt</th>
+            <th>Modal ≤1 M</th>
+            <th>Modal &gt;1 M</th>
+            <th>Satuan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>01</td>
+            <td>Brand &amp; Identity</td>
+            <td>Brand Strategy, Logo &amp; Visual Identity, Guideline, Rebranding, Storytelling, Audit</td>
+            <td class="price-cell">Rp 1,5 Jt</td>
+            <td class="price-cell">Rp 3,5 Jt</td>
+            <td class="price-cell">Rp 6 Jt</td>
+            <td class="price-cell">Rp 10 Jt+</td>
+            <td>Per Project</td>
+          </tr>
+          <tr>
+            <td>02</td>
+            <td>Operations</td>
+            <td>SOP, Audit Operasional, Workflow, Inventaris, QC, Franchise Manual, KPI Dashboard</td>
+            <td class="price-cell">Rp 2 Jt</td>
+            <td class="price-cell">Rp 5 Jt</td>
+            <td class="price-cell">Rp 8 Jt</td>
+            <td class="price-cell">Rp 15 Jt+</td>
+            <td>Per Project</td>
+          </tr>
+          <tr>
+            <td>03</td>
+            <td>Finance</td>
+            <td>Financial Planning, HPP/Costing, Pricing, Cashflow, Proposal Investor, Pajak, BEP</td>
+            <td class="price-cell">Rp 2,5 Jt</td>
+            <td class="price-cell">Rp 6 Jt</td>
+            <td class="price-cell">Rp 10 Jt</td>
+            <td class="price-cell">Rp 15 Jt+</td>
+            <td>Per Project</td>
+          </tr>
+          <tr>
+            <td>04</td>
+            <td>SDM (HR)</td>
+            <td>Org. Structure, Job Desc, Rekrutmen, Training, KPI, Payroll, Employee Handbook</td>
+            <td class="price-cell">Rp 1,5 Jt</td>
+            <td class="price-cell">Rp 4 Jt</td>
+            <td class="price-cell">Rp 8 Jt</td>
+            <td class="price-cell">Rp 15 Jt+</td>
+            <td>Per Project</td>
+          </tr>
+          <tr>
+            <td>05</td>
+            <td>Digital Marketing</td>
+            <td>Content Production, Socmed Mgt, Ads, SEO, GMB, KOL, Website</td>
+            <td class="price-cell">Rp 1,5 Jt</td>
+            <td class="price-cell">Rp 3,5 Jt</td>
+            <td class="price-cell">Rp 6 Jt</td>
+            <td class="price-cell">Rp 10 Jt+</td>
+            <td>Per Bulan*</td>
+          </tr>
+          <tr>
+            <td>06</td>
+            <td>PPIC</td>
+            <td>Production Planning, Inventaris, MRP, Layout Gudang, QA, Forecasting, Lean Mfg</td>
+            <td class="price-cell">Rp 2 Jt</td>
+            <td class="price-cell">Rp 4,5 Jt</td>
+            <td class="price-cell">Rp 8 Jt</td>
+            <td class="price-cell">Rp 12 Jt+</td>
+            <td>Per Project</td>
+          </tr>
+          <tr>
+            <td>07</td>
+            <td>Product &amp; Menu Dev.</td>
+            <td>R&amp;D Menu, Menu Engineering, HPP, Sensory Testing, Kemasan, Halal/BPOM</td>
+            <td class="price-cell">Rp 2,5 Jt</td>
+            <td class="price-cell">Rp 6 Jt</td>
+            <td class="price-cell">Rp 10 Jt</td>
+            <td class="price-cell">Rp 15 Jt+</td>
+            <td>Per Project</td>
+          </tr>
+          <tr>
+            <td>08</td>
+            <td>Feasibility Study &amp; BP</td>
+            <td>Full FS, Business Plan, Analisis Lokasi &amp; Kompetitor, ROI, Risk Mitigation</td>
+            <td class="price-cell">Rp 3,5 Jt</td>
+            <td class="price-cell">Rp 8 Jt</td>
+            <td class="price-cell">Rp 15 Jt</td>
+            <td class="price-cell">Rp 25 Jt+</td>
+            <td>Per Dokumen</td>
+          </tr>
+          <tr>
+            <td>09</td>
+            <td>Company Profile</td>
+            <td>Desain Profil PDF, Video, Pitch Deck, Brosur, Corporate Story</td>
+            <td class="price-cell">Rp 1 Jt</td>
+            <td class="price-cell">Rp 3 Jt</td>
+            <td class="price-cell">Rp 7 Jt</td>
+            <td class="price-cell">Rp 15 Jt+</td>
+            <td>Per Project</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>Design &amp; Construction</td>
+            <td>Interior/Exterior 3D, Kitchen Layout, BOQ, Shop Drawing, Supervisi</td>
+            <td class="price-cell">Rp 3–5 Jt</td>
+            <td class="price-cell">Rp 10–15 Jt</td>
+            <td class="price-cell">Rp 25 Jt</td>
+            <td class="price-cell">Rp 50 Jt+</td>
+            <td>Per Project</td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td>FnB Procurement</td>
+            <td>Supplier Sourcing, Negosiasi, Vendor Mgt, Kontrol Kualitas, Kontrak</td>
+            <td class="price-cell">Rp 1,5 Jt</td>
+            <td class="price-cell">Rp 3 Jt</td>
+            <td class="price-cell">Rp 7 Jt</td>
+            <td class="price-cell">Rp 15 Jt+</td>
+            <td>Per Project</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note reveal">* Digital Marketing bersifat retainer bulanan. Design &amp; Construction dapat dihitung per m² (Rp 50.000 – Rp 150.000/m²).</p>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="paket">
+  <div class="section-inner">
+    <div class="section-label reveal">05 · Paket Solusi</div>
+    <h2 class="reveal">Paket <span>Terintegrasi</span></h2>
+    <p class="section-desc reveal">Dirancang khusus untuk wilayah Jawa Timur dan Kota Malang. Nilai lebih komprehensif dibanding menyewa jasa secara terpisah.</p>
+    <div class="packages-grid">
+
+      <div class="pkg-card featured reveal">
+        <div class="pkg-medal">🥇</div>
+        <div class="pkg-price">Rp 15 – 25 Jt</div>
+        <div class="pkg-name">PAKET ALL IN ONE F&amp;B</div>
+        <div class="pkg-desc">Solusi End-to-End — Dari Nol hingga Grand Opening</div>
+        <ul class="pkg-features">
+          <li>Brand Identity &amp; Strategy</li>
+          <li>Menu Development &amp; Standardisasi Resep (HPP)</li>
+          <li>Desain Kitchen Layout &amp; Alur Kerja</li>
+          <li>Pembuatan SOP Lengkap &amp; Setup Operasional</li>
+          <li>Financial Projection &amp; Pricing Strategy</li>
+          <li>Setup SDM (Struktur, Rekrutmen, Training)</li>
+          <li>Setup Digital Marketing &amp; Strategi Launching</li>
+        </ul>
+        <a href="https://wa.me/6283867649001?text=Halo%2C%20saya%20tertarik%20dengan%20Paket%20All%20In%20One%20F%26B%20Pandira%20Consulting" class="pkg-cta" target="_blank">Pilih Paket Ini →</a>
+      </div>
+
+      <div class="pkg-card reveal">
+        <div class="pkg-medal">🥈</div>
+        <div class="pkg-price">Rp 8 – 12 Jt</div>
+        <div class="pkg-name">PAKET ALL IN ONE ESENSIAL</div>
+        <div class="pkg-desc">Kebutuhan Inti untuk Start-Up F&amp;B Budget Terbatas</div>
+        <ul class="pkg-features">
+          <li>Pembuatan SOP Esensial</li>
+          <li>Standardisasi Resep &amp; Hitung HPP Dasar</li>
+          <li>Menu Engineering</li>
+          <li>Setup Keuangan &amp; Pendaftaran Kasir (POS)</li>
+          <li>Setup Basic Branding</li>
+          <li>Social Media Management (1 bulan awal)</li>
+        </ul>
+        <a href="https://wa.me/6283867649001?text=Halo%2C%20saya%20tertarik%20dengan%20Paket%20Esensial%20Pandira%20Consulting" class="pkg-cta" target="_blank">Pilih Paket Ini →</a>
+      </div>
+
+      <div class="pkg-card reveal">
+        <div class="pkg-medal">🥉</div>
+        <div class="pkg-price">Rp 5 – 9 Jt/bln</div>
+        <div class="pkg-name">PAKET STRATEGIS / SCALE-UP</div>
+        <div class="pkg-desc">Bisnis berjalan yang ingin meningkatkan omset &amp; merapikan sistem</div>
+        <ul class="pkg-features">
+          <li>Audit Operasional &amp; Keuangan</li>
+          <li>Optimalisasi SDM &amp; Evaluasi KPI</li>
+          <li>Digital Marketing Aggressive (Ads &amp; KOL)</li>
+          <li>Feasibility Study</li>
+          <li>Perencanaan Ekspansi Cabang</li>
+        </ul>
+        <a href="https://wa.me/6283867649001?text=Halo%2C%20saya%20tertarik%20dengan%20Paket%20Scale-Up%20Pandira%20Consulting" class="pkg-cta" target="_blank">Pilih Paket Ini →</a>
+      </div>
+
+      <div class="pkg-card reveal">
+        <div class="pkg-medal">🧩</div>
+        <div class="pkg-price">By Project</div>
+        <div class="pkg-name">PAKET CUSTOM</div>
+        <div class="pkg-desc">Karena setiap bisnis memiliki kebutuhan yang unik</div>
+        <ul class="pkg-features">
+          <li>Pilih layanan dari A-La-Carte secara bebas</li>
+          <li>Misal: Resep + Desain Interior + Training</li>
+          <li>Penawaran khusus sesuai kebutuhan unik Anda</li>
+          <li>Konsultasi awal GRATIS untuk asesmen kebutuhan</li>
+        </ul>
+        <a href="https://wa.me/6283867649001?text=Halo%2C%20saya%20ingin%20membahas%20Paket%20Custom%20untuk%20bisnis%20saya" class="pkg-cta" target="_blank">Diskusikan →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-inner">
+    <div class="section-label reveal">06 · Portfolio</div>
+    <h2 class="reveal">The <span>Success Stories</span></h2>
+    <p class="section-desc reveal">Kami bangga telah dipercaya oleh berbagai brand kuliner untuk membantu mereka bertumbuh.</p>
+    <div class="portfolio-grid">
+
+      <div class="portfolio-card reveal">
+        <div class="portfolio-emoji">☕</div>
+        <div>
+          <div class="portfolio-name">Cafe Lupa Waktu (3 Outlet)</div>
+          <div class="portfolio-service">All-in-One Business Development</div>
+          <div class="portfolio-desc">Pandira Consulting merancang sistem operasional, keuangan, hingga strategi ekspansi yang memungkinkan kafe ini berkembang stabil hingga memiliki 3 outlet.</div>
+        </div>
+      </div>
+
+      <div class="portfolio-card reveal">
+        <div class="portfolio-emoji">🍱</div>
+        <div>
+          <div class="portfolio-name">Dikichi – Malang</div>
+          <div class="portfolio-service">Content Strategy &amp; Production</div>
+          <div class="portfolio-desc">Memoles identitas visual dan strategi konten Dikichi agar lebih stand-out, meningkatkan interaksi pelanggan dan visibilitas brand di pasar Malang.</div>
+        </div>
+      </div>
+
+      <div class="portfolio-card reveal">
+        <div class="portfolio-emoji">🍹</div>
+        <div>
+          <div class="portfolio-name">Zesto Management</div>
+          <div class="portfolio-service">Gezel Design &amp; Digital Marketing</div>
+          <div class="portfolio-desc">Pengembangan tampilan produk yang lebih modern dipadukan dengan strategi pemasaran digital yang agresif dan tepat sasaran.</div>
+        </div>
+      </div>
+
+      <div class="portfolio-card reveal">
+        <div class="portfolio-emoji">🍛</div>
+        <div>
+          <div class="portfolio-name">Merempah</div>
+          <div class="portfolio-service">All-in-One Package End-to-End</div>
+          <div class="portfolio-desc">Mendampingi dari menemukan DNA brand, penyusunan menu, hingga penerapan sistem operasional yang solid di dapur dan pelayanan.</div>
+        </div>
+      </div>
+
+      <div class="portfolio-card reveal">
+        <div class="portfolio-emoji">🥡</div>
+        <div>
+          <div class="portfolio-name">Genwu</div>
+          <div class="portfolio-service">Product Dev, Brand Design &amp; Ops</div>
+          <div class="portfolio-desc">Meramu produk dengan margin sehat, mendesain brand yang memikat, dan memastikan operasional harian terstandarisasi dengan baik.</div>
+        </div>
+      </div>
+
+      <div class="portfolio-more reveal">
+        <div>
+          <div style="font-size:2rem;margin-bottom:12px">✨</div>
+          <div style="color:var(--silver);font-weight:500;margin-bottom:8px">...and many more!</div>
+          <div>Portofolio lengkap tersedia atas permintaan.<br><a href="https://wa.me/6283867649001?text=Halo%2C%20saya%20ingin%20melihat%20portfolio%20lengkap%20Pandira%20Consulting" target="_blank" style="color:var(--teal-light);font-weight:600;text-decoration:none;">Minta Portofolio Lengkap →</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section id="cta">
+  <div class="cta-inner">
+    <div class="section-label reveal" style="text-align:center">Mulai Sekarang</div>
+    <h2 class="reveal">Jangan Biarkan Bisnis Kuliner<br><span>Anda Berjalan Tanpa Arah</span></h2>
+    <p class="section-desc reveal">Jadikan Pandira Consulting rekan strategis Anda. Kami tidak hanya memberi saran — kami ikut turun ke dapur bersama Anda.</p>
+    <div class="cta-cards reveal">
+      <div class="cta-card">
+        <span>🎯</span>
+        <div><strong>GRATIS</strong>Sesi Konsultasi Awal</div>
+      </div>
+      <div class="cta-card">
+        <span>⚡</span>
+        <div><strong>Respon Cepat</strong>Tim Siap Membantu</div>
+      </div>
+      <div class="cta-card">
+        <span>🏆</span>
+        <div><strong>15+ Tahun</strong>Pengalaman Industri</div>
+      </div>
+    </div>
+    <div class="cta-buttons reveal">
+      <a href="https://wa.me/6283867649001?text=Halo%20Pandira%20Consulting!%20Saya%20ingin%20jadwalkan%20sesi%20konsultasi%20awal%20gratis%20untuk%20bisnis%20saya." class="btn-wa" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.557 4.117 1.528 5.842L.057 24l6.304-1.654A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.807 9.807 0 01-5.002-1.371l-.359-.213-3.722.976.993-3.628-.234-.372A9.78 9.78 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182 17.42 2.182 21.818 6.58 21.818 12S17.42 21.818 12 21.818z"/></svg>
+        Chat WhatsApp Sekarang
+      </a>
+      <a href="https://wa.me/6282132393165?text=Halo%20Pandira%20Consulting!%20Saya%20ingin%20berkonsultasi." class="btn-primary" target="_blank" style="background:var(--navy2);border-color:var(--navy2);">
+        📞 Nomor Alternatif
+      </a>
+    </div>
+    <p class="cta-note reveal">📅 Sesi Konsultasi Awal <strong>100% GRATIS</strong> · Tanpa Syarat · Langsung dengan Tim Business Architect</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontak">
+  <div class="section-inner">
+    <div class="section-label reveal">07 · Kontak</div>
+    <h2 class="reveal">Hubungi <span>Kami</span></h2>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Lokasi</div>
+            <div class="contact-value">Jl. Candi Trowulan, Kota Malang, Jawa Timur</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">WhatsApp / Call 1</div>
+            <div class="contact-value"><a href="https://wa.me/6283867649001" target="_blank">0838-6764-9001</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">WhatsApp / Call 2</div>
+            <div class="contact-value"><a href="https://wa.me/6282132393165" target="_blank">+62 821-3239-3165</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📅</div>
+          <div>
+            <div class="contact-label">Didirikan</div>
+            <div class="contact-value">2024 · Kota Malang</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🏆</div>
+          <div>
+            <div class="contact-label">Spesialisasi</div>
+            <div class="contact-value">Food &amp; Beverage · Hospitality · Kuliner</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="free-consult-box reveal">
+        <h3>Konsultasi Awal <span>GRATIS</span></h3>
+        <p>Mari jadwalkan sesi konsultasi awal bersama tim <strong>Business Architect</strong> kami. Kami akan menganalisis kondisi bisnis Anda dan memberikan rekomendasi strategis tanpa biaya apapun.</p>
+        <p style="margin-bottom: 24px;">Tidak hanya memberi saran — <strong>kami ikut turun ke dapur bersama Anda.</strong></p>
+        <a href="https://wa.me/6283867649001?text=Halo%20Pandira%20Consulting!%20Saya%20ingin%20jadwalkan%20sesi%20konsultasi%20awal%20gratis%20untuk%20bisnis%20F%26B%20saya." class="btn-primary" target="_blank">🎯 Jadwalkan Konsultasi Gratis</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">PANDIRA<span>.</span>CONSULTING</div>
+  <div class="footer-tagline">Building Your F&amp;B Business to the Next Level.</div>
+  <div class="footer-copy">© 2024–2025 Pandira Consulting · Jl. Candi Trowulan, Kota Malang · 0838-6764-9001</div>
+</footer>
+
+<!-- SCROLL TOP BUTTON -->
+<button id="scrolltop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Stagger siblings
+        const siblings = entry.target.parentElement.querySelectorAll('.reveal');
+        siblings.forEach((el, i) => {
+          setTimeout(() => el.classList.add('visible'), i * 80);
+        });
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Scroll top button
+  const scrollBtn = document.getElementById('scrolltop');
+  window.addEventListener('scroll', () => {
+    scrollBtn.classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // Smooth nav active highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--teal-light)' : '';
+    });
+  });
+</script>
+</body>
+</html>
